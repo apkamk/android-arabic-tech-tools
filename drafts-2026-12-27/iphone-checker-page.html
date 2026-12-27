@@ -1,0 +1,44 @@
+<p>اعرف نسخة بلد آيفونك وحالته ووضع ضمانه بالسعودية من رقم الطراز، دون رقم تسلسلي ودون تسجيل دخول. تجد رقم الطراز في الإعدادات ثم «عام» ثم «حول»، ومثاله MTQA3AH/A.</p>
+<div style="border:1px solid #ddd;border-radius:12px;padding:18px;margin:16px 0;background:#fafafa">
+<label for="modelInput" style="font-weight:bold;display:block;margin-bottom:8px">رقم الطراز</label>
+<input id="modelInput" type="text" placeholder="مثال: MTQA3AH/A" style="width:100%;padding:12px;border:1px solid #bbb;border-radius:8px;font-size:18px;box-sizing:border-box" dir="ltr">
+<button id="checkBtn" type="button" style="display:inline-block;margin-top:12px;padding:12px 22px;background:#0b6e4f;color:#fff;border:none;border-radius:8px;font-weight:bold;font-size:17px;cursor:pointer">افحص النسخة والضمان</button>
+<div id="result" style="margin-top:16px;line-height:2"></div>
+</div>
+<script>
+(function(){
+var countries={"AH/A":"شرق أوسط (السعودية والإمارات والكويت وقطر والبحرين وعُمان والأردن ومصر)","AB/A":"شرق أوسط","AE/A":"الإمارات","J/A":"اليابان","LL/A":"أمريكا","ZP/A":"هونغ كونغ وماكاو","CH/A":"الصين","ZA/A":"سنغافورة","KH/A":"كوريا الجنوبية","B/A":"بريطانيا وإيرلندا","FD/A":"النمسا وسويسرا","F/A":"فرنسا","D/A":"ألمانيا","Y/A":"إسبانيا","T/A":"إيطاليا","C/A":"كندا","X/A":"أستراليا ونيوزيلندا","RS/A":"روسيا","IN/A":"الهند","BR/A":"البرازيل","MX/A":"المكسيك","TA/A":"تايوان","TH/A":"تايلاند","VN/A":"فيتنام","ID/A":"إندونيسيا","MY/A":"ماليزيا","PH/A":"الفلبين","TU/A":"تركيا","HB/A":"إسرائيل","SO/A":"جنوب أفريقيا"};
+var status={"M":"جهاز جديد (بيع بالتجزئة)","F":"جهاز مجدّد (Refurbished)","N":"جهاز مستبدل بالضمان (Replacement)","P":"جهاز منقوش شخصيًا (Engraved)"};
+function check(){
+var v=document.getElementById('modelInput').value.trim().toUpperCase().replace(/\s+/g,'');
+var out=document.getElementById('result');
+if(!v){out.innerHTML='<b>اكتب رقم الطراز أولًا.</b>';return;}
+var m=v.match(/^([MFNP])([A-Z0-9]{3,5})([A-Z]{1,2}\/A)$/);
+if(!m){out.innerHTML='<b>رقم الطراز غير مكتمل.</b> انسخه كما يظهر في الإعدادات ثم «عام» ثم «حول»، ومثاله MTQA3AH/A وينتهي بـ /A.';return;}
+var st=status[m[1]]||'غير معروف';
+var suffix=m[3];
+var country=countries[suffix]||'رمز غير مدرج عندنا بعد';
+var middleEast=(suffix==='AH/A'||suffix==='AB/A'||suffix==='AE/A'||suffix==='SA/A');
+var warranty=middleEast?'نسخة شرق أوسط: ضمانها يعمل بالسعودية عند وكلاء آبل المعتمدين عادة، مع فاتورة الشراء.':'نسخة غير شرق أوسطية: قد لا يشملها ضمان السعودية المحلي، والضمان العالمي لآبل يغطي عيوب الصنع غالبًا لكن الإصلاح قد يتطلب إثبات شراء وقد تُرفض بعض الحالات محليًا. تأكد من الوكيل قبل الشراء.';
+out.innerHTML='<div style="border-top:2px solid #0b6e4f;padding-top:10px"><b>نسخة البلد:</b> '+country+' ('+suffix+')<br><b>حالة الجهاز:</b> '+st+'<br><b>الضمان بالسعودية:</b> '+warranty+'</div>';
+}
+document.getElementById('checkBtn').addEventListener('click',check);
+document.getElementById('modelInput').addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+})();
+</script>
+<h2>كيف تجد رقم الطراز؟</h2>
+<ol>
+<li>افتح الإعدادات ثم «عام» ثم «حول».</li>
+<li>ابحث عن «رقم الطراز» وانسخه كاملًا كما هو.</li>
+<li>الصقه بالأداة فوق واضغط «افحص النسخة والضمان».</li>
+</ol>
+<h2>رموز النسخ الشائعة</h2>
+<table border="1" cellpadding="8" style="border-collapse:collapse;width:100%">
+<tr><th>نهاية الرقم</th><th>النسخة</th></tr>
+<tr><td>AH/A</td><td>شرق أوسط</td></tr>
+<tr><td>J/A</td><td>يابانية</td></tr>
+<tr><td>LL/A</td><td>أمريكية</td></tr>
+<tr><td>ZP/A</td><td>هونغ كونغ</td></tr>
+<tr><td>CH/A</td><td>صينية</td></tr>
+</table>
+<p>ولشرح أوسع راجع مقالتنا <a href="https://www.androidarabictech.com/2026/12/blog-post.html">كيف تعرف نسخة الآيفون شرق أوسط أو ياباني من رقم الطراز؟</a> وبقية <a href="https://www.androidarabictech.com/p/tools.html">أدواتنا المجانية</a>.</p>
