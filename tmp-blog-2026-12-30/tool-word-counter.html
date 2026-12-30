@@ -1,0 +1,48 @@
+<p>عدّاد كلمات عربي مجاني يعمل مباشرة داخل هذه الصفحة: الصق أي نص عربي أو إنجليزي وستحصل فورًا على عدد الكلمات والحروف والجمل والفقرات ووقت القراءة التقريبي، دون تسجيل ودون إرسال نصك إلى أي خادم، فالحساب يتم في متصفحك فقط.</p>
+<div style="border:2px solid #047857;border-radius:12px;padding:16px;margin:16px 0;background:#ECFDF5">
+<label for="wc-text" style="font-weight:bold;display:block;margin-bottom:8px">الصق النص هنا:</label>
+<textarea id="wc-text" rows="8" style="width:100%;box-sizing:border-box;border:1px solid #047857;border-radius:8px;padding:10px;font-size:16px" placeholder="اكتب أو الصق النص وسيبدأ العد تلقائيًا..."></textarea>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;text-align:center">
+<div style="flex:1 1 100px;background:#fff;border-radius:8px;padding:10px"><div id="wc-words" style="font-size:24px;font-weight:bold;color:#064E3B">0</div><div>كلمة</div></div>
+<div style="flex:1 1 100px;background:#fff;border-radius:8px;padding:10px"><div id="wc-chars" style="font-size:24px;font-weight:bold;color:#064E3B">0</div><div>حرف مع المسافات</div></div>
+<div style="flex:1 1 100px;background:#fff;border-radius:8px;padding:10px"><div id="wc-chars2" style="font-size:24px;font-weight:bold;color:#064E3B">0</div><div>حرف دون مسافات</div></div>
+<div style="flex:1 1 100px;background:#fff;border-radius:8px;padding:10px"><div id="wc-sent" style="font-size:24px;font-weight:bold;color:#064E3B">0</div><div>جملة</div></div>
+<div style="flex:1 1 100px;background:#fff;border-radius:8px;padding:10px"><div id="wc-para" style="font-size:24px;font-weight:bold;color:#064E3B">0</div><div>فقرة</div></div>
+<div style="flex:1 1 100px;background:#fff;border-radius:8px;padding:10px"><div id="wc-time" style="font-size:24px;font-weight:bold;color:#064E3B">0</div><div>دقيقة قراءة تقريبًا</div></div>
+</div>
+<button type="button" id="wc-clear" style="margin-top:12px;padding:10px 18px;background:#0b6e4f;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer">مسح النص</button>
+</div>
+<script>
+(function(){
+var t=document.getElementById('wc-text');
+function upd(){
+ var v=t.value;
+ var words=v.trim()?v.trim().split(/\s+/).length:0;
+ document.getElementById('wc-words').textContent=words;
+ document.getElementById('wc-chars').textContent=v.length;
+ document.getElementById('wc-chars2').textContent=v.replace(/\s/g,'').length;
+ var s=v.split(/[.!؟?。]+/).filter(function(x){return x.trim().length>0;}).length;
+ document.getElementById('wc-sent').textContent=v.trim()?s:0;
+ var p=v.split(/\n\s*\n/).filter(function(x){return x.trim().length>0;}).length;
+ document.getElementById('wc-para').textContent=v.trim()?p:0;
+ document.getElementById('wc-time').textContent=words?Math.max(1,Math.round(words/180)):0;
+}
+t.addEventListener('input',upd);
+document.getElementById('wc-clear').addEventListener('click',function(){t.value='';upd();t.focus();});
+upd();
+})();
+</script>
+<h2>لمن يفيد عدّاد الكلمات؟</h2>
+<ul>
+<li>الطالب الذي عنده حد كلمات في بحث أو واجب ويريد التأكد قبل التسليم.</li>
+<li>كاتب المحتوى الذي يجهّز مقالة أو وصف منتج بعدد كلمات محدد.</li>
+<li>من يكتب منشورًا أو رسالة ويريد معرفة طولها ووقت قراءتها قبل النشر.</li>
+</ul>
+<h2>كيف يُحسب عدد الكلمات هنا؟</h2>
+<p>الكلمة هي أي مجموعة حروف أو أرقام يفصلها عن غيرها مسافة أو سطر جديد، وهو نفس أسلوب أغلب برامج التحرير. الجمل تُحسب من علامات الترقيم الختامية مثل النقطة وعلامة الاستفهام، والفقرات من الأسطر الفارغة بين النصوص. وقت القراءة تقديري على أساس نحو 180 كلمة في الدقيقة للقراءة العربية العادية.</p>
+<h2>أسئلة شائعة عن عدّاد الكلمات</h2>
+<h3>هل يُحفظ النص الذي ألصقه؟</h3>
+<p>لا، الحساب يتم بالكامل داخل متصفحك، ولا يُرسل النص إلى أي خادم ولا يُحفظ عندنا.</p>
+<h3>هل يعمل مع النص الإنجليزي؟</h3>
+<p>نعم، يعمل مع العربية والإنجليزية وأي لغة تفصل كلماتها بالمسافات.</p>
+<p>روابط داخلية مفيدة: <a href="https://www.androidarabictech.com/p/tools.html">كل الأدوات المجانية في المدونة</a> و<a href="https://www.androidarabictech.com/p/password-generator.html">مولد كلمات مرور قوية</a> و<a href="https://www.androidarabictech.com/p/unit-converter.html">محول الوحدات</a>.</p>
